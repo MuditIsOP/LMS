@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Master List of Memberships</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .report-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .status-active {
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .status-inactive {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body data-page="members">
+    <script src="../scripts/session.js"></script>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span>📊</span><span>LMS Reports</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <a href="master_books.html" class="nav-link">Books</a>
+            <a href="master_movies.html" class="nav-link">Movies</a>
+            <a href="master_members.html" class="nav-link active">Memberships</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container" style="max-width: 100%;">
+        <div class="section-header"
+            style="margin: 2rem 2rem 0; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2>Master List of Memberships</h2>
+                <p style="color: var(--text-muted);">Active and inactive membership records.</p>
+            </div>
+            <button onclick="window.print()" class="btn-primary" style="background: #64748b;">Print Report</button>
+        </div>
+
+        <div class="report-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Membership Id</th>
+                        <th>Name of Member</th>
+                        <th>Contact Number</th>
+                        <th>Contact Address</th>
+                        <th>Aadhar Card No</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Amount Pending</th>
+                    </tr>
+                </thead>
+                <tbody id="report-body">
+                    <!-- Data here -->
+                </tbody>
+            </table>
+            <div id="loading" style="text-align: center; padding: 1rem;">Loading...</div>
+        </div>
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+
+</html>

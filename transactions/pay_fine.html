@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Pay Fine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .pay-fine-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .issue-details {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .fine-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #b91c1c;
+            margin: 1rem 0;
+        }
+
+        .fine-zero {
+            color: #166534;
+            /* Green if no fine */
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius);
+        }
+
+        .form-checkbox.paid-needed {
+            /* Highlight if required */
+        }
+
+        .btn-confirm {
+            background: var(--primary-color);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-confirm:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="../scripts/session.js"></script>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span>📚</span><span>LMS Transactions</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Transaction Sub-menu -->
+        <div class="transaction-nav">
+            <a href="search.html" class="nav-link">Book Availability</a>
+            <a href="issue.html" class="nav-link">Issue Book</a>
+            <a href="return.html" class="nav-link">Return Book</a>
+            <a href="pay_fine.html" class="nav-link active">Pay Fine</a>
+        </div>
+
+        <div class="form-container"
+            style="max-width: 600px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 1rem; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary-color);">Pay Fine</h2>
+
+            <div id="loading" style="text-align: center; display: none; margin-bottom: 1rem;">Loading...</div>
+
+            <!-- Direct Selection Dropdown (Only visible if no issue_id provided) -->
+            <div id="selection-container" style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Book to Return / Pay
+                    Fine</label>
+                <select id="issue_select" class="form-control" onchange="onIssueSelect()">
+                    <option value="">-- Select Pending issue --</option>
+                </select>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Select an active issue to
+                    populate details.</p>
+            </div>
+
+            <form id="pay-fine-form">
+                <!-- 1. Enter Book Name -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Enter Book Name</label>
+                    <input type="text" id="book_name" class="form-control" readonly style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 2. Enter Author -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Enter Author</label>
+                    <input type="text" id="author_name" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 3. Serial No -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Serial No</label>
+                    <input type="text" id="serial_no" class="form-control" readonly style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 4. Issue Date (Calendar) -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Issue Date</label>
+                    <input type="text" id="issue_date" class="form-control" readonly style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 5. Return Date (Calendar) -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Return Date</label>
+                    <input type="text" id="return_date" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 6. Actual Return Date (Calendar) -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Actual Return Date</label>
+                    <input type="text" id="actual_return_date" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 7. Fine Calculated -->
+                <div class="form-group"
+                    style="margin-bottom: 1rem; background: #fff7ed; padding: 1rem; border-radius: var(--radius); border: 1px solid #ffedd5;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 700; color: #9a3412;">Fine
+                        Calculated</label>
+                    <input type="text" id="fine_calculated" class="form-control" value="0" readonly
+                        style="font-size: 1.5rem; color: #c2410c; font-weight: bold; border-color: #ffedd5;">
+                </div>
+
+                <!-- 8. Fine Paid (Checkbox) -->
+                <div class="form-group"
+                    style="margin-bottom: 1rem; padding: 1rem; background: #f0fdf4; border-radius: var(--radius); border: 1px solid #bbf7d0; display: flex; align-items: center; gap: 0.75rem;">
+                    <input type="checkbox" id="fine_paid"
+                        style="width: 1.25rem; height: 1.25rem; accent-color: var(--primary-color);">
+                    <label for="fine_paid" style="margin: 0; font-weight: 600; color: #15803d; cursor: pointer;">Confirm
+                        Fine Payment Received</label>
+                </div>
+
+                <!-- 9. Remarks -->
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Remarks</label>
+                    <textarea id="remarks" class="form-control" rows="3" placeholder="Optional notes..."></textarea>
+                </div>
+
+                <input type="hidden" id="issue_id">
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Pay
+                    Fine / Complete Return</button>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <a href="../user/dashboard.html" id="home-link"
+                        style="color: var(--primary-color); text-decoration: none; font-weight: 500;">&larr; Return to
+                        Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="pay_fine.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Return Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+    <script src="../scripts/session.js"></script>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span>📚</span><span>LMS Transactions</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Transaction Sub-menu -->
+        <div class="transaction-nav">
+            <a href="search.html" class="nav-link">Book Availability</a>
+            <a href="issue.html" class="nav-link">Issue Book</a>
+            <a href="return.html" class="nav-link active">Return Book</a>
+            <a href="pay_fine.html" class="nav-link">Pay Fine</a>
+        </div>
+
+        <div class="form-container"
+            style="max-width: 600px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 1rem; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary-color);">Return Book</h2>
+
+            <form id="return-form">
+                <!-- Member Auto-detected -->
+                <input type="hidden" id="member_filter">
+
+                <!-- 1. Enter Book Name -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Enter Book Name <span
+                            style="color: var(--danger-color);">*</span></label>
+                    <select id="book_name_select" class="form-control" onchange="onBookSelect()">
+                        <option value="">-- Select Active Issue --</option>
+                    </select>
+                </div>
+
+                <!-- 2. Enter Author -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Enter Author</label>
+                    <input type="text" id="author_name" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 3. Serial No -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Serial No <span
+                            style="color: var(--danger-color);">*</span></label>
+                    <select id="serial_no_select" class="form-control" onchange="onSerialSelect()">
+                        <option value="">-- Auto Select --</option>
+                    </select>
+                </div>
+
+                <!-- 4. Issue Date -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Issue Date</label>
+                    <input type="text" id="issue_date" class="form-control" readonly style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 5. Return Date -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Return Date</label>
+                    <input type="text" id="return_date" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 6. Remarks -->
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Remarks</label>
+                    <textarea id="remarks" class="form-control" rows="3" placeholder="Optional notes..."></textarea>
+                </div>
+
+                <button type="button" onclick="processReturn()" class="btn btn-primary"
+                    style="width: 100%; font-size: 1.1rem; padding: 1rem;">Return Book</button>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <a href="../user/dashboard.html" id="home-link"
+                        style="color: var(--primary-color); text-decoration: none; font-weight: 500;">&larr; Return to
+                        Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="return.js"></script>
+</body>
+
+</html>

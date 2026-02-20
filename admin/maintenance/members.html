@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Admin - Membership Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--text-muted);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 1rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="../../scripts/session.js"></script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>📚</span>
+            <span>LMS Admin</span>
+        </div>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">Admin</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="section-header" style="margin-top: 2rem;">
+            <h2>Membership Management</h2>
+            <a href="../dashboard.html" class="nav-link">← Back to Dashboard</a>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('add')">Add New Member</button>
+            <button class="tab-btn" onclick="switchTab('update')">Update Member</button>
+        </div>
+
+        <!-- ADD MEMBER FORM -->
+        <div id="add-member-section" class="module-card"
+            style="text-align: left; align-items: stretch; max-width: 800px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1.5rem;">Register New Member</h3>
+            <form id="add-member-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" name="contact_number" class="form-control" required pattern="[0-9]{10}"
+                            title="10 digit mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Number</label>
+                        <input type="text" name="aadhar_number" class="form-control" required pattern="[0-9]{12}"
+                            title="12 digit Aadhar number">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Contact Address</label>
+                    <textarea name="contact_address" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Membership Duration</label>
+                    <select name="duration_months" class="form-control" onchange="calculateAddEndDate()">
+                        <option value="6">6 Months</option>
+                        <option value="12" selected>1 Year</option>
+                        <option value="24">2 Years</option>
+                    </select>
+                </div>
+
+                <p style="margin-top: 1rem; font-weight: 500;">Valid Until: <span id="add-end-date-preview"
+                        style="color: var(--primary-color);">...</span></p>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary">Create Membership</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- UPDATE MEMBER FORM -->
+        <div id="update-member-section" class="module-card hidden"
+            style="text-align: left; align-items: stretch; max-width: 800px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1.5rem;">Update Membership</h3>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label>Search by Membership ID</label>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="search-id" class="form-control" placeholder="MEM-YYYY-XXXXX"
+                        style="flex: 1;">
+                    <button onclick="fetchMember()" class="btn btn-primary">Load Details</button>
+                </div>
+            </div>
+
+            <div id="member-details" class="hidden">
+                <div
+                    style="background: var(--bg-color); padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem;">
+                    <p><strong>Name:</strong> <span id="display-name"></span></p>
+                    <p><strong>Status:</strong> <span id="display-status"></span></p>
+                    <p><strong>Current End Date:</strong> <span id="display-end-date"></span></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Action</label>
+                    <select id="update-action" class="form-control" onchange="toggleUpdateOptions()">
+                        <option value="extend">Extend Membership</option>
+                        <option value="cancel">Cancel Membership</option>
+                    </select>
+                </div>
+
+                <div id="extension-options" class="form-group" style="margin-top: 1rem;">
+                    <label>Extend By</label>
+                    <select id="extension-months" class="form-control">
+                        <option value="6">6 Months</option>
+                        <option value="12">1 Year</option>
+                        <option value="24">2 Years</option>
+                    </select>
+                </div>
+
+                <button onclick="submitUpdate()" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Save
+                    Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="members.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS User - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+    <!-- Session Guard & Logic -->
+    <script src="../scripts/session.js"></script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>📚</span>
+            <span>LMS</span>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-link" style="color: var(--primary-color);">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="app-container">
+        <div class="section-header" style="margin-top: 2rem;">
+            <h2>User Modules</h2>
+            <p style="color: var(--text-muted);">Access library services</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="../reports/master_books.html" class="module-card">
+                <div class="module-icon">📊</div>
+                <h3 class="module-title">Reports</h3>
+                <p class="module-desc">View Book/Movie Lists and Status</p>
+            </a>
+
+            <a href="../transactions/index.html" class="module-card">
+                <div class="module-icon">🔄</div>
+                <h3 class="module-title">Transactions</h3>
+                <p class="module-desc">Search, Issue, Return, Pay Fine</p>
+            </a>
+        </div>
+
+        <div class="section-header">
+            <h2>Product Details Reference</h2>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Product Category</th>
+                        <th>Type</th>
+                        <th>Serial No Range</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-sc">SC</span></td>
+                        <td>Science</td>
+                        <td>Book</td>
+                        <td>SC-B-000001 Onwards</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-ec">EC</span></td>
+                        <td>Economics</td>
+                        <td>Book</td>
+                        <td>EC-B-000001 Onwards</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-fc">FC</span></td>
+                        <td>Fiction</td>
+                        <td>Book / Movie</td>
+                        <td>FC-M-000001 / FC-B-000001</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-ch">CH</span></td>
+                        <td>Children</td>
+                        <td>Book / Movie</td>
+                        <td>CH-M-000001 / CH-B-000001</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-pd">PD</span></td>
+                        <td>Personal Development</td>
+                        <td>Book</td>
+                        <td>PD-B-000001 Onwards</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

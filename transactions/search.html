@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Search Books & Movies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .results-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="../scripts/session.js"></script>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span>📚</span><span>LMS Transactions</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Transaction Sub-menu -->
+        <div class="transaction-nav">
+            <a href="search.html" class="nav-link active">Book Availability</a>
+            <a href="issue.html" class="nav-link">Issue Book</a>
+            <a href="return.html" class="nav-link">Return Book</a>
+            <a href="pay_fine.html" class="nav-link">Pay Fine</a>
+        </div>
+
+        <div class="form-container"
+            style="max-width: 600px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 1rem; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary-color);">Book Availability</h2>
+
+            <!-- 1. Select Book Name -->
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Book Name</label>
+                <select id="book_name_input" class="form-control">
+                    <option value="">-- Select Book --</option>
+                </select>
+            </div>
+
+            <!-- 2. Select Author -->
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Author</label>
+                <select id="author_input" class="form-control">
+                    <option value="">-- Select Author --</option>
+                </select>
+            </div>
+
+            <button onclick="performSearch()" class="btn btn-primary"
+                style="width: 100%; font-size: 1.1rem; padding: 1rem;">Search Availability</button>
+
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="../user/dashboard.html" id="home-link"
+                    style="color: var(--primary-color); text-decoration: none; font-weight: 500;">&larr; Return to
+                    Home</a>
+            </div>
+        </div>
+
+        <!-- Results Area (shown after search) -->
+        <div id="results-area" class="hidden" style="max-width: 900px; margin: 2rem auto 0 auto;">
+            <h3 style="margin-bottom: 1rem;">Search Results</h3>
+            <div style="background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto;">
+                <table class="results-table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8fafc; text-align: left;">
+                            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Select</th>
+                            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Book Name</th>
+                            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Author Name</th>
+                            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Serial Number</th>
+                            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Available</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <button onclick="proceedToIssue()" class="btn btn-primary"
+                    style="font-size: 1.1rem; padding: 1rem;">Issue Book?</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="search.js"></script>
+</body>
+
+</html>

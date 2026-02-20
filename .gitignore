@@ -1,0 +1,7 @@
+node_modules
+lms.db
+*.xlsx
+excel_requirements.json
+test_output.txt
+.gemini
+brain

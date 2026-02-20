@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Active Issues</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .report-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+    </style>
+</head>
+
+<body data-page="active_issues">
+    <script src="../scripts/session.js"></script>
+    <nav class="navbar">
+        <div class="nav-brand"><span>📊</span><span>LMS Reports</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <a href="active_issues.html" class="nav-link active">Active Issues</a>
+            <a href="overdue.html" class="nav-link">Overdue Returns</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container" style="max-width: 100%;">
+        <div class="section-header"
+            style="margin: 2rem 2rem 0; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2>Active Issues</h2>
+                <p style="color: var(--text-muted);">Books currently issued to members.</p>
+            </div>
+            <button onclick="window.print()" class="btn-primary" style="background: #64748b;">Print Report</button>
+        </div>
+
+        <div class="report-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Book/Movie</th>
+                        <th>Serial No</th>
+                        <th>Issued To</th>
+                        <th>Membership ID</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="report-body"></tbody>
+            </table>
+            <div id="loading" style="text-align: center; padding: 1rem;">Loading...</div>
+        </div>
+    </div>
+    <script src="reports.js"></script>
+</body>
+
+</html>

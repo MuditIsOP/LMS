@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Admin - Books & Movies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/main.css">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--text-muted);
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 1rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .serial-list {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: var(--radius);
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+
+<body>
+    <script src="../../scripts/session.js"></script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>📚</span>
+            <span>LMS Admin</span>
+        </div>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">Admin</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="section-header" style="margin-top: 2rem;">
+            <h2>Books & Movies Management</h2>
+            <a href="../dashboard.html" class="nav-link">← Back to Dashboard</a>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('add')">Add New Items</button>
+            <button class="tab-btn" onclick="switchTab('update')">Update Item</button>
+        </div>
+
+        <!-- ADD ITEM FORM -->
+        <div id="add-item-section" class="module-card"
+            style="text-align: left; align-items: stretch; max-width: 800px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1.5rem;">Register New Books/Movies</h3>
+            <form id="add-item-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Item Type</label>
+                        <select name="type" class="form-control" onchange="updateCategoryOptions()">
+                            <option value="B">Book</option>
+                            <option value="M">Movie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" id="category-select" class="form-control">
+                            <option value="SC">Science</option>
+                            <option value="EC">Economics</option>
+                            <option value="FC">Fiction</option>
+                            <option value="CH">Children</option>
+                            <option value="PD">Personal Development</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Title</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Author / Director</label>
+                    <input type="text" name="author_director" class="form-control" required>
+                </div>
+
+                <div class="form-grid" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label>Cost</label>
+                        <input type="number" step="0.01" name="cost" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Procurement Date</label>
+                        <input type="date" name="procurement_date" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Quantity (Copies)</label>
+                    <input type="number" name="quantity" class="form-control" value="1" min="1" max="100" required>
+                    <small style="color: var(--text-muted);">Separate Serial Numbers will be generated for each
+                        copy.</small>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary">Add Items</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <div id="success-results" class="hidden" style="margin-top: 2rem;">
+                <h4 style="color: var(--success-color);">Items Added Successfully!</h4>
+                <p>Use these Serial Numbers to label the physical items:</p>
+                <div id="serial-output" class="serial-list"></div>
+            </div>
+        </div>
+
+        <!-- UPDATE ITEM FORM -->
+        <div id="update-item-section" class="module-card hidden"
+            style="text-align: left; align-items: stretch; max-width: 800px; margin: 0 auto;">
+            <h3 style="margin-bottom: 1.5rem;">Update Item Status</h3>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label>Search by Serial Number</label>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="search-serial" class="form-control"
+                        placeholder="CAT-TYPE-SEQ (e.g. SC-B-000001)" style="flex: 1;">
+                    <button onclick="fetchItem()" class="btn btn-primary">Load Details</button>
+                </div>
+            </div>
+
+            <div id="item-details" class="hidden">
+                <div
+                    style="background: var(--bg-color); padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem;">
+                    <p><strong>Title:</strong> <span id="display-title"></span></p>
+                    <p><strong>Author:</strong> <span id="display-author"></span></p>
+                    <p><strong>Current Status:</strong> <span id="display-status"></span></p>
+                </div>
+
+                <div class="form-group">
+                    <label>New Status</label>
+                    <select id="update-status" class="form-control">
+                        <option value="Available">Available</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Damaged">Damaged</option>
+                        <option value="Withdrawn">Withdrawn</option>
+                        <option value="Under Repair">Under Repair</option>
+                    </select>
+                    <small style="color: var(--danger-color); display: block; margin-top: 0.5rem;">
+                        Note: You cannot manually set status to "Issued". Use the Transactions module.
+                    </small>
+                </div>
+
+                <button onclick="submitUpdate()" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Update
+                    Status</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="items.js"></script>
+</body>
+
+</html>

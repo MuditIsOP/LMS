@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Issue Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+    <script src="../scripts/session.js"></script>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span>📚</span><span>LMS Transactions</span></div>
+        <div class="nav-links">
+            <a href="../user/dashboard.html" class="nav-link">Home</a>
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Transaction Sub-menu -->
+        <div class="transaction-nav">
+            <a href="search.html" class="nav-link">Book Availability</a>
+            <a href="issue.html" class="nav-link active">Issue Book</a>
+            <a href="return.html" class="nav-link">Return Book</a>
+            <a href="pay_fine.html" class="nav-link">Pay Fine</a>
+        </div>
+
+        <div class="form-container"
+            style="max-width: 600px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 1rem; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary-color);">Issue Book</h2>
+
+            <form id="issue-form">
+
+                <!-- Membership ID Auto-Detected (Hidden from view) -->
+                <input type="hidden" id="membership_id">
+
+                <div class="form-group"
+                    style="margin-bottom: 1rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Issuing to:</span>
+                        <span id="member-display" style="font-weight: 600; color: var(--primary-color);">Detecting
+                            User...</span>
+                    </div>
+                </div>
+
+                <!-- 1. Select Book -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Book <span
+                            style="color: var(--danger-color);">*</span></label>
+                    <select id="book_name_select" class="form-control" onchange="onBookSelect()">
+                        <option value="">-- Select Book from Catalog --</option>
+                    </select>
+                </div>
+
+                <!-- 2. Author -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Author</label>
+                    <input type="text" id="author_name" class="form-control" readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 3. Issue Date -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Issue Date</label>
+                    <input type="date" id="issue_date" class="form-control" required readonly
+                        style="background-color: #f3f4f6;">
+                </div>
+
+                <!-- 4. Return Date -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Return Date</label>
+                    <input type="date" id="return_date" class="form-control" required>
+                </div>
+
+                <!-- 5. Remarks -->
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Remarks</label>
+                    <textarea id="remarks" class="form-control" rows="2" placeholder="Optional notes..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; font-size: 1.1rem; padding: 1rem;">Confirm Issue</button>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <a href="../user/dashboard.html" id="home-link"
+                        style="color: var(--primary-color); text-decoration: none; font-weight: 500;">&larr; Return to
+                        Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="issue.js"></script>
+</body>
+
+</html>

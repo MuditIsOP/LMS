@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Transactions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+    <script src="../scripts/session.js"></script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>📚</span>
+            <span>Transactions</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="window.history.back()" class="nav-link">Home</a> <!-- Smart back link -->
+            <span id="user-name-display" style="font-weight: 600;">User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="section-header" style="margin-top: 2rem;">
+            <h2>Transaction Modules</h2>
+            <p style="color: var(--text-muted);">Select an operation</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- 1. Book Availability (Search) -->
+            <a href="search.html" class="module-card">
+                <div class="module-icon">🔍</div>
+                <h3 class="module-title">Book Availability</h3>
+                <p class="module-desc">Search for books/movies</p>
+            </a>
+
+            <!-- 2. Issue Book -->
+            <a href="issue.html" class="module-card">
+                <div class="module-icon">🔄</div>
+                <h3 class="module-title">Issue Book</h3>
+                <p class="module-desc">Issue items to members</p>
+            </a>
+
+            <!-- 3. Return Book -->
+            <a href="return.html" class="module-card">
+                <div class="module-icon">↩️</div>
+                <h3 class="module-title">Return Book</h3>
+                <p class="module-desc">Identify returns & fines</p>
+            </a>
+
+            <!-- 4. Pay Fine -->
+            <a href="pay_fine.html" class="module-card">
+                <div class="module-icon">💰</div>
+                <h3 class="module-title">Pay Fine</h3>
+                <p class="module-desc">Settle pending dues</p>
+            </a>
+
+        </div>
+    </div>
+</body>
+
+</html>
